@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+/* Dark design. Chart series colors are the validated dark-mode palette (dataviz skill). */
+:root {
+  color-scheme: dark;
+  /* Palette: deep navy with blue -> purple accents. Layout/components follow a clean admin pattern. */
+  --page: #060b26;
+  --surface: #0e1638;            /* solid fallback behind glass cards */
+  --surface-2: #131d47;          /* inputs, inner panels */
+  --sidebar: #070d2b;
+  --border: rgba(160, 174, 192, 0.12);
+  --border-strong: rgba(160, 174, 192, 0.22);
+  --ink: #ffffff;
+  --ink-2: #a0aec0;
+  --ink-3: #8a97b3;
+  --accent: #1463f3;             /* blue */
+  --accent-2: #7551ff;           /* purple */
+  --accent-grad: linear-gradient(135deg, #1463f3 0%, #7551ff 100%);
+  --accent-ink: #6ea8ff;         /* links and accent text (7.3:1 on surface) */
+  --accent-soft: rgba(20, 99, 243, 0.16);
+  --good: #22d48b;
+  --good-soft: rgba(1, 181, 116, 0.14);
+  --warn: #ffb547;
+  --warn-soft: rgba(255, 181, 71, 0.14);
+  --bad: #ff5c5c;
+  --bad-soft: rgba(255, 92, 92, 0.14);
+  --muted-bg: rgba(160, 174, 192, 0.08);
+  --grid: rgba(160, 174, 192, 0.10);
+  --axis: rgba(160, 174, 192, 0.25);
+  /* Chart series: validated dark categorical palette (dataviz skill); blue+orange pass CVD on this surface. */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --line: #338ced;
+  --radius: 18px;
+  /* legacy names used by older class names */
+  --bad-ink: var(--bad);
+  --warn-ink: var(--warn);
+  --warn-bg: var(--warn-soft);
+  --bad-bg: var(--bad-soft);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sans-face);
+  --font-mono: var(--font-geist-mono);
+}
+
+html, body { background: var(--page); }
+body {
+  color: var(--ink);
+  font-family: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background-image:
+    radial-gradient(1100px 620px at 92% -8%, rgba(20, 99, 243, 0.30), transparent 62%),
+    radial-gradient(900px 600px at 30% 105%, rgba(117, 81, 255, 0.22), transparent 60%),
+    radial-gradient(700px 500px at -10% 20%, rgba(76, 56, 220, 0.14), transparent 60%),
+    linear-gradient(160deg, #060b26 0%, #0a1033 55%, #090d2c 100%);
+  background-attachment: fixed;
+}
+::selection { background: rgba(117, 81, 255, 0.35); }
+a { text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- surfaces */
+.card {
+  min-width: 0; /* in a grid or flex row, a wide table scrolls inside its card instead of widening the page */
+  background: linear-gradient(127deg, rgba(6, 11, 40, 0.94) 19%, rgba(10, 14, 35, 0.55) 76%);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.7);
+}
+@media (max-width: 767px) { .card { padding: 16px; border-radius: 16px; } }
+/* Feature card: solid blue -> purple (status-summary style). Text on it stays white. */
+.card-feature {
+  background: radial-gradient(500px 260px at 100% 0%, rgba(255, 255, 255, 0.16), transparent 60%), var(--accent-grad);
+  border-color: transparent;
+  box-shadow: 0 24px 60px -28px rgba(80, 70, 255, 0.75);
+  --ink-2: rgba(255, 255, 255, 0.78);
+  --ink-3: rgba(255, 255, 255, 0.7);
+  --accent-ink: #ffffff;
+  --muted-bg: rgba(255, 255, 255, 0.14);
+}
+.card-glow {
+  background:
+    radial-gradient(640px 260px at 100% 0%, rgba(117, 81, 255, 0.28), transparent 70%),
+    radial-gradient(500px 240px at 0% 100%, rgba(20, 99, 243, 0.20), transparent 70%),
+    linear-gradient(127deg, rgba(6, 11, 40, 0.94) 19%, rgba(10, 14, 35, 0.6) 76%);
+  border-color: var(--border-strong);
+}
+.card-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.card-sub { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* Tabs: underlined, admin-style. Used for sibling pages within a section. */
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-bottom: -1px; max-width: 100%; }
+.tabs::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) {
+  /* Hint that the tab row scrolls sideways. */
+  .tabs { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); padding-right: 24px; }
+}
+.tabs a {
+  padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 120ms, border-color 120ms;
+}
+.tabs a:first-child { padding-left: 2px; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent-2); }
+/* "More" on a phone (ADR-065): the row's extra tabs in a small menu, so the row fits without scrolling. */
+@media (max-width: 767px) {
+  .tabs.tabs-fit { overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 0; }
+  .tabs.tabs-fit > a, .tabs.tabs-fit .tabs-more > summary { padding-left: 8px; padding-right: 8px; }
+  .tabs.tabs-fit > a:first-child { padding-left: 2px; }
+}
+.tabs-more { position: relative; margin-left: auto; }
+.tabs-more > summary {
+  list-style: none; cursor: pointer; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tabs-more > summary { display: flex; align-items: center; }
+.tabs-more > summary::-webkit-details-marker { display: none; }
+.tabs-more > summary::marker { content: ""; }
+.tabs-more > summary::after { content: " \25BE"; }
+.tabs-more > summary[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent-2); }
+.tabs-more-menu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 160px; display: flex; flex-direction: column;
+  padding: 6px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2, #0b1437); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.tabs-more-menu a { padding: 12px 12px !important; border-bottom: 0 !important; border-radius: 10px; margin: 0; }
+.tabs-more-menu a[aria-current="page"] { background: rgba(117, 81, 255, 0.18); }
+
+/* Metric strip: borderless KPI figures with a colored delta. */
+.kpi-label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.kpi-value { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+@media (min-width: 768px) { .kpi-value { font-size: 28px; } }
+.delta { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; }
+.delta-good { color: var(--good); }
+.delta-bad { color: var(--bad); }
+.delta-flat { color: var(--ink-3); }
+
+/* Meter: a ratio against a limit (track is a lighter step of the same hue). */
+.meter { height: 6px; border-radius: 999px; background: rgba(51, 140, 237, 0.18); overflow: hidden; }
+.meter > span { display: block; height: 100%; border-radius: 999px; background: #338ced; }
+.meter-bad > span { background: var(--bad); }
+.card-feature .meter { background: rgba(255, 255, 255, 0.22); }
+.card-feature .meter > span { background: #fff; }
+
+.icon-btn {
+  position: relative; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+  color: var(--ink-2); transition: background 120ms, color 120ms;
+}
+.icon-btn:hover { background: var(--muted-bg); color: var(--ink); }
+.badge-dot {
+  position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  background: #ff5c5c; color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center;
+}
+
+/* ---------------------------------------------------------------- chips */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px;
+  font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; border: 1px solid transparent;
+}
+/* A chip that can hold free text (evidence quoting a note): wraps inside its card instead of widening the page. */
+.chip-wrap { white-space: normal; overflow-wrap: anywhere; max-width: 100%; border-radius: 12px; }
+.chip-complete { background: var(--good-soft); color: var(--good); }
+.chip-incomplete { background: var(--warn-soft); color: var(--warn); }
+.chip-progress, .chip-nodata { background: var(--muted-bg); color: var(--ink-2); }
+.chip-bad { background: var(--bad-soft); color: var(--bad); }
+.chip-accent { background: rgba(117, 81, 255, 0.18); color: #c7b8ff; }
+.chip-pace { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* Forms show only the fields the picked option uses (polish pass 2026-12-09, no client code). */
+/* One rule per selector: a merged selector list was dropped by the browser. */
+.goal-form .goal-lift { display: none; }
+.goal-form .goal-biz { display: none; }
+.goal-form .goal-manual { display: none; }
+.habit-form .habit-number { display: none; }
+.goal-form:has(option[value="lift_best"]:checked) .goal-lift { display: block; }
+.goal-form:has(option[value^="business_"]:checked) .goal-biz { display: block; }
+.goal-form:has(select[name="metric"] option[value=""]:checked) .goal-manual { display: block; }
+.habit-form:has(option[value="number"]:checked) .habit-number { display: grid; }
+.dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+
+/* ---------------------------------------------------------------- controls */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--border-strong); background: rgba(19, 29, 71, 0.7); color: var(--ink);
+  border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+}
+.btn:hover { background: #1a2659; border-color: rgba(160, 174, 192, 0.35); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn[aria-busy="true"] { opacity: 0.85; }
+.btn:active:not(:disabled) { transform: scale(0.96); }
+
+/* Touch screens: every control is at least 44 px tall (improvement pass 2026-12-09); the computer keeps its compact look. */
+/* One rule per selector (see the form rules above). */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  button.chip { min-height: 44px; padding-left: 14px; padding-right: 14px; font-size: 13px; }
+  a.chip { min-height: 44px; padding-left: 14px; padding-right: 14px; }
+  .seg a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .seg button { min-height: 44px; min-width: 44px; }
+  details.disclosure > summary { display: flex; align-items: center; min-height: 44px; }
+  details.fold > summary { min-height: 44px; }
+  .tap { min-height: 44px; }
+  .input { min-height: 44px; }
+  label:has(> input[type="checkbox"]) { min-height: 44px; }
+}
+
+/* ------------------------------------------------- app feel on a phone */
+/* No 300 ms double-tap wait, no grey flash on tap, instant press feedback. */
+a, button, summary, label, select, input[type="checkbox"], input[type="radio"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a:active, summary:active { opacity: 0.7; }
+.btn, a, summary { transition-property: background, border-color, opacity, transform, filter; transition-duration: 120ms; }
+
+/* Spinner: a ring that turns. Respects reduced motion (pulses instead). */
+.spinner {
+  display: inline-block; width: 28px; height: 28px; border-radius: 999px; flex-shrink: 0;
+  border: 3px solid rgba(160, 174, 192, 0.25); border-top-color: var(--accent-2);
+  animation: spin 0.7s linear infinite;
+}
+.spinner-sm { width: 14px; height: 14px; border-width: 2px; border-color: rgba(255, 255, 255, 0.35); border-top-color: #fff; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: pulse 1.2s ease-in-out infinite; } }
+@keyframes pulse { 50% { opacity: 0.4; } }
+.btn-primary {
+  background: var(--accent-grad); border-color: transparent; color: #fff;
+  box-shadow: 0 8px 22px -10px rgba(90, 80, 255, 0.8);
+}
+.btn-primary:hover { filter: brightness(1.1); background: var(--accent-grad); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.btn-ghost:hover { background: var(--muted-bg); color: var(--ink); border-color: transparent; }
+
+.input {
+  border: 1px solid var(--border-strong); background: rgba(6, 11, 38, 0.7); color: var(--ink);
+  border-radius: 10px; padding: 8px 12px; font-size: 13px; max-width: 100%;
+}
+/* iOS zooms the whole page into any input under 16px: phones get 16px. */
+@media (max-width: 767px) { .input, select.input, textarea.input { font-size: 16px; } }
+.input:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; border-color: transparent; }
+select.input option, select.input optgroup { background: #0e1638; color: var(--ink); }
+select.input { padding-right: 28px; }
+textarea.input { resize: vertical; }
+
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 12px; background: rgba(6, 11, 38, 0.7); border: 1px solid var(--border); }
+.seg a, .seg button { padding: 5px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.seg a:hover, .seg button:hover { color: var(--ink); }
+.seg a[aria-current="page"], .seg button[aria-pressed="true"] { background: var(--accent-grad); color: #fff; }
+
+/* ---------------------------------------------------------------- tables */
+table.data { width: 100%; font-size: 13px; border-collapse: collapse; }
+table.data th {
+  text-align: left; color: var(--ink-3); font-weight: 600; font-size: 11px; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--border);
+}
+table.data td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+table.data tr:last-child td { border-bottom: 0; }
+table.data tbody tr:hover td { background: rgba(110, 168, 255, 0.05); }
+table.data .num { text-align: right; }
+.table-wrap { overflow-x: auto; margin: 0 -4px; }
+
+details.disclosure > summary { cursor: pointer; list-style: none; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+details.disclosure > summary::-webkit-details-marker { display: none; }
+details.disclosure > summary::before { content: "▸"; display: inline-block; width: 16px; transition: transform 120ms; }
+details.disclosure[open] > summary::before { transform: rotate(90deg); }
+
+/* ---------------------------------------------------------------- coach markdown */
+.md { font-size: 14px; line-height: 1.65; color: var(--ink); overflow-wrap: anywhere; }
+.md > * + * { margin-top: 0.75em; }
+.md h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.md h2 { font-size: 16px; font-weight: 700; margin-top: 1.25em; }
+.md h3 { font-size: 14px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1.1em; }
+.md ul, .md ol { padding-left: 1.25em; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li + li { margin-top: 0.25em; }
+.md li::marker { color: var(--ink-3); }
+.md strong { font-weight: 700; }
+.md em { color: var(--ink-2); }
+.md a { color: var(--accent-ink); text-decoration: underline; }
+.md code { font-family: var(--font-mono); font-size: 12.5px; background: var(--muted-bg); padding: 1px 5px; border-radius: 6px; }
+.md blockquote { border-left: 3px solid var(--accent-2); padding-left: 12px; color: var(--ink-2); }
+.md table { width: 100%; border-collapse: collapse; font-size: 13px; display: block; overflow-x: auto; }
+.md th, .md td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.md th { color: var(--ink-3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.md hr { border: 0; border-top: 1px solid var(--border); }
+.md input[type="checkbox"] { margin-right: 6px; accent-color: var(--accent-2); }
+.md-notitle > h1:first-child { display: none; }
+
+/* Vault reader: wide tables scroll sideways on phones instead of crushing their columns. */
+.vault-doc table { min-width: 34rem; }
+.vault-doc pre { overflow-x: auto; }
+
+/* ---------------------------------------------------------------- app shell */
+/* Bars that sit over content are solid: text behind them never shows through. */
+.bar-solid { background: #070c28; border-color: var(--border-strong); }
+/* Section groups on long pages: a small heading with a count, then the cards. */
+.group-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.group-title h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
+/* A horizontally scrolling strip (chips, jump links) that never widens the page. */
+.scroll-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.scroll-strip::-webkit-scrollbar { display: none; }
+.scroll-strip > * { scroll-snap-align: start; flex-shrink: 0; }
+/* Collapsible card section (check-in groups): the summary is the header row. */
+details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary .fold-chevron { margin-left: auto; transition: transform 150ms; color: var(--ink-3); }
+details.fold[open] > summary .fold-chevron { transform: rotate(90deg); }
+.count-pill { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent-ink); }
+
+/* ---------------------------------------------------------------- gym logger */
+.set-row { border-radius: 14px; padding: 8px; background: rgba(6, 11, 38, 0.45); border: 1px solid var(--border); transition: background 150ms, border-color 150ms; }
+.set-row[data-state="saved"] { background: rgba(34, 212, 139, 0.07); border-color: rgba(34, 212, 139, 0.30); }
+.set-row[data-state="error"] { border-color: rgba(255, 92, 92, 0.5); }
+.set-row[data-warmup] { background: transparent; border-style: dashed; }
+.set-num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-size: 14px; font-weight: 800; background: var(--muted-bg); color: var(--ink-2); }
+.set-row[data-state="saved"] .set-num { background: var(--good-soft); color: var(--good); }
+.set-input { width: 100%; height: 48px; text-align: center; font-size: 19px; font-weight: 700; border-radius: 12px; padding: 0 4px; }
+.set-input-sm { width: 100%; height: 38px; font-size: 16px; border-radius: 10px; padding: 0 10px; }
+.set-input::placeholder { font-weight: 500; color: var(--ink-3); }
+.ex-jump { padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-strong); color: var(--ink-2); background: rgba(6, 11, 38, 0.6); white-space: nowrap; }
+.ex-jump[data-done] { color: var(--good); border-color: rgba(34, 212, 139, 0.35); }
+.ex-jump[data-skipped] { opacity: 0.55; text-decoration: line-through; }
+.pill-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); border: 1px solid var(--border-strong); }
+.pill-toggle:has(input:checked) { color: #fff; background: var(--accent-soft); border-color: var(--accent-2); }
+.pill-toggle input { accent-color: var(--accent-2); }

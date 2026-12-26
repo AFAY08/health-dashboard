@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["iad1"],
+  "functions": {
+    "src/app/api/ingest/scheduled/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "ingest-morning": { "schedule": "*/15 7-12 * * *", "timezone": "America/New_York", "function": "api/ingest/scheduled" },
+    "bedtime-push": { "schedule": "*/15 20-23,0-1 * * *", "timezone": "America/New_York", "function": "api/ingest/scheduled" }
+  }
+}
